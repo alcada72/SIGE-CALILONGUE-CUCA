@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estudante — EduGest</title>
+    <link rel="stylesheet" href="src/css/style.css" />
+  </head>
+  <body data-page="estudante">
+    <div class="app-layout">
+      <!-- ══════════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════════ -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <div class="logo-icon"></div>
+          <div class="logo-text">Calilongue da cuca <span>Estudante</span></div>
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar"></div>
+          <div class="user-info">
+            <div class="user-name"></div>
+            <div class="user-role"></div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Acadêmico</div>
+          <div
+            class="nav-item active"
+            data-panel="minhasnotas"
+            onclick="showPanelAluno('minhasnotas')"
+          >
+            <span class="nav-icon">📝</span> Minhas Notas
+          </div>
+          <div
+            class="nav-item"
+            data-panel="horario"
+            onclick="showPanelAluno('horario')"
+          >
+            <span class="nav-icon">📅</span> Horário
+          </div>
+          <div
+            class="nav-item"
+            data-panel="atividades"
+            onclick="showPanelAluno('atividades')"
+          >
+            <span class="nav-icon">🔔</span> Notificações
+          </div>
+
+          <div class="nav-section-label">Perfil</div>
+          <div
+            class="nav-item"
+            data-panel="perfil"
+            onclick="showPanelAluno('perfil')"
+          >
+            <span class="nav-icon">👤</span> Meu Perfil
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button
+            class="btn btn-outline"
+            id="btnLogout"
+            style="
+              width: 100%;
+              justify-content: center;
+              color: rgba(255, 255, 255, 0.7);
+              border-color: rgba(255, 255, 255, 0.2);
+            "
+          >
+            🚪 Sair do sistema
+          </button>
+        </div>
+      </aside>
+
+      <!-- ══════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════ -->
+      <div class="main-content">
+        <header class="topbar">
+          <div class="topbar-title" id="topbarTitle">Minhas Notas</div>
+          <div class="topbar-actions">
+            <span class="topbar-date" id="currentDate"></span>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.85rem;
+                color: var(--text-medium);
+              "
+            >
+              <div
+                class="user-avatar"
+                style="width: 34px; height: 34px; font-size: 0.8rem"
+              ></div>
+              <span class="user-name"></span>
+            </div>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <!-- ══ PANEL: MINHAS NOTAS ══ -->
+          <div class="panel active" id="panel-minhasnotas">
+            <div class="grid-2 mb-24" style="grid-template-columns: 300px 1fr">
+              <!-- Card média geral -->
+              <div class="card" style="text-align: center; padding: 32px 24px">
+                <div class="avg-label" style="margin-bottom: 12px">
+                  Média Geral
+                </div>
+                <div
+                  class="avg-display"
+                  id="avg-geral-aluno"
+                  style="font-size: 3rem; margin-bottom: 8px"
+                >
+                  —
+                </div>
+                <div class="text-small">calculada sobre todos os bimestres</div>
+                <div style="margin-top: 20px">
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      id="avg-progress"
+                      style="width: 0%; background: var(--success)"
+                    ></div>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      font-size: 0.75rem;
+                      color: var(--text-light);
+                      margin-top: 4px;
+                    "
+                  >
+                    <span>0</span><span>Aprovação: 6.0</span><span>10</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Boletim -->
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Boletim Escolar</span>
+                  <span class="text-small">2024 — Ano Letivo</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Disciplina</th>
+                        <th>1º Bim</th>
+                        <th>2º Bim</th>
+                        <th>3º Bim</th>
+                        <th>4º Bim</th>
+                        <th>Média</th>
+                        <th>Situação</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-minhas-notas">
+                      <tr>
+                        <td
+                          colspan="7"
+                          class="text-center"
+                          style="padding: 32px; color: var(--text-light)"
+                        >
+                          Carregando notas...
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Legenda -->
+            <div class="card">
+              <div
+                class="card-body"
+                style="
+                  display: flex;
+                  gap: 20px;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <span
+                  style="
+                    font-size: 0.82rem;
+                    color: var(--text-light);
+                    font-weight: 600;
+                  "
+                  >Legenda:</span
+                >
+                <span
+                  class="grade-badge grade-a"
+                  style="width: auto; padding: 3px 12px"
+                  >8.0 – 10.0 &nbsp;Ótimo</span
+                >
+                <span
+                  class="grade-badge grade-b"
+                  style="width: auto; padding: 3px 12px"
+                  >6.0 – 7.9 &nbsp;Bom</span
+                >
+                <span
+                  class="grade-badge grade-c"
+                  style="width: auto; padding: 3px 12px"
+                  >5.0 – 5.9 &nbsp;Regular</span
+                >
+                <span
+                  class="grade-badge grade-d"
+                  style="width: auto; padding: 3px 12px"
+                  >0.0 – 4.9 &nbsp;Insuficiente</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ PANEL: HORÁRIO ══ -->
+          <div class="panel" id="panel-horario">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Grade de Horários</span>
+                <span class="text-small" id="turma-horario-label"></span>
+              </div>
+              <div class="card-body">
+                <div class="schedule-grid" id="grade-horario">
+                  <div
+                    class="text-center text-small"
+                    style="
+                      grid-column: 1/-1;
+                      padding: 24px;
+                      color: var(--text-light);
+                    "
+                  >
+                    Carregando horário...
+                  </div>
+                </div>
+
+                <!-- Legenda cores -->
+                <div
+                  style="
+                    margin-top: 20px;
+                    display: flex;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                  "
+                >
+                  <span
+                    class="sched-cell sched-mat"
+                    style="
+                      font-size: 0.75rem;
+                      padding: 4px 10px;
+                      border-radius: 4px;
+                    "
+                    >Matemática</span
+                  >
+                  <span
+                    class="sched-cell sched-port"
+                    style="
+                      font-size: 0.75rem;
+                      padding: 4px 10px;
+                      border-radius: 4px;
+                    "
+                    >Português</span
+                  >
+                  <span
+                    class="sched-cell sched-his"
+                    style="
+                      font-size: 0.75rem;
+                      padding: 4px 10px;
+                      border-radius: 4px;
+                    "
+                    >História</span
+                  >
+                  <span
+                    class="sched-cell sched-geo"
+                    style="
+                      font-size: 0.75rem;
+                      padding: 4px 10px;
+                      border-radius: 4px;
+                    "
+                    >Geografia</span
+                  >
+                  <span
+                    class="sched-cell sched-bio"
+                    style="
+                      font-size: 0.75rem;
+                      padding: 4px 10px;
+                      border-radius: 4px;
+                    "
+                    >Biologia</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- aCTIVIDADES -->
+          <div class="panel" id="panel-atividades">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">🔔 Notificações</span>
+              </div>
+
+              <div>
+                <div class="table-wrap">
+                  <table >
+                    <thead>
+                      <tr>
+                        <th>Data</th>
+                        <th>Destinatários</th>
+                        <th>Mensagem</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-notificacoes-alunos"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ PANEL: PERFIL ══ -->
+          <div class="panel" id="panel-perfil">
+            <div class="profile-card">
+              <div class="profile-avatar" id="perfil-avatar-large">—</div>
+              <div class="profile-info">
+                <h2 id="perfil-nome">—</h2>
+                <p id="perfil-email">—</p>
+                <div class="profile-meta">
+                  <div class="meta-item">
+                    <strong id="perfil-turma">—</strong>
+                    <div class="meta-label">Turma</div>
+                  </div>
+                  <div class="meta-item">
+                    <strong id="perfil-matricula">—</strong>
+                    <div class="meta-label">Matrícula</div>
+                  </div>
+                  <div class="meta-item">
+                    <strong id="perfil-media">—</strong>
+                    <div class="meta-label">Média Geral</div>
+                  </div>
+                  <div class="meta-item">
+                    <strong id="perfil-status">—</strong>
+                    <div class="meta-label">Situação</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Informações Pessoais</span>
+                </div>
+                <div class="card-body">
+                  <div style="display: grid; gap: 12px">
+                    <div>
+                      <div class="text-small">Nome completo</div>
+                      <strong id="perfil-nome-2">—</strong>
+                    </div>
+                    <div>
+                      <div class="text-small">E-mail institucional</div>
+                      <strong
+                        class="text-mono"
+                        id="perfil-email-2"
+                        style="font-size: 0.9rem"
+                        >—</strong
+                      >
+                    </div>
+                    <div>
+                      <div class="text-small">Nº de Matrícula</div>
+                      <strong class="text-mono" id="perfil-matricula-2"
+                        >—</strong
+                      >
+                    </div>
+                    <div>
+                      <div class="text-small">Turma</div>
+                      <strong id="perfil-turma-2">—</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Resumo Acadêmico</span>
+                </div>
+                <div class="card-body" id="perfil-resumo-discs">
+                  <div class="text-small text-center" style="padding: 20px">
+                    Carregando...
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="src/js/script.js"></script>
+    <script>
+      document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("pt-BR", {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+
+      // Estende renderPerfilAluno para preencher campos adicionais
+      const _origRenderPerfil = window.renderPerfilAluno;
+      window.renderPerfilAluno = function (user) {
+        _origRenderPerfil(user);
+        const turma = DB.get("turmas").find((t) => t.id === user.turma);
+        const notas = DB.get("notas").filter((n) => n.alunoId === user.id);
+        const disciplinas = DB.get("disciplinas");
+
+        setInner("perfil-nome-2", user.nome);
+        setInner("perfil-email-2", user.email);
+        setInner("perfil-matricula-2", user.matricula || "—");
+        setInner("perfil-turma-2", turma?.nome || "—");
+        setInner(
+          "turma-horario-label",
+          turma ? `Turma: ${turma.nome} — ${turma.turno}` : "",
+        );
+
+        // Resumo disciplinas
+        const resumo = document.getElementById("perfil-resumo-discs");
+        if (resumo) {
+          if (!notas.length) {
+            resumo.innerHTML =
+              '<p class="text-small text-center" style="padding:20px">Nenhuma nota ainda.</p>';
+          } else {
+            resumo.innerHTML = notas
+              .map((n) => {
+                const disc = disciplinas.find((d) => d.id === n.disciplinaId);
+                const m = media(n);
+                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+            <span>${disc?.nome || n.disciplinaId}</span>
+            <span class="grade-badge ${gradeClass(m)}">${fmtMedia(m)}</span>
+          </div>`;
+              })
+              .join("");
+          }
+        }
+
+        // Atualiza progress bar da média
+        const medias = notas.map((n) => media(n)).filter((v) => v !== null);
+        const mg = medias.length
+          ? medias.reduce((a, b) => a + b, 0) / medias.length
+          : null;
+        const bar = document.getElementById("avg-progress");
+        if (bar && mg !== null) {
+          bar.style.width = mg * 10 + "%";
+          bar.style.background =
+            mg >= 7
+              ? "var(--success)"
+              : mg >= 6
+                ? "var(--info)"
+                : "var(--danger)";
+        }
+      };
+
+      // Também atualiza progress ao carregar notas
+      const _origRenderNotas = window.renderMinhasNotas;
+      window.renderMinhasNotas = function (user) {
+        _origRenderNotas(user);
+        const notas = DB.get("notas").filter((n) => n.alunoId === user.id);
+        const medias = notas.map((n) => media(n)).filter((v) => v !== null);
+        const mg = medias.length
+          ? medias.reduce((a, b) => a + b, 0) / medias.length
+          : null;
+        const bar = document.getElementById("avg-progress");
+        if (bar && mg !== null) {
+          bar.style.width = mg * 10 + "%";
+          bar.style.background =
+            mg >= 7
+              ? "var(--success)"
+              : mg >= 6
+                ? "var(--info)"
+                : "var(--danger)";
+        }
+      };
+    </script>
+  </body>
+</html>

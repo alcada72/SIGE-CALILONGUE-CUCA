@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professor — EduGest</title>
+    <link rel="stylesheet" href="src/css/style.css" />
+  </head>
+  <body data-page="professor">
+    <div class="app-layout">
+      <!-- ══════════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════════ -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <div class="logo-icon"></div>
+          <div class="logo-text">Calilongue da cuca <span>Professor</span></div>
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar"></div>
+          <div class="user-info">
+            <div class="user-name"></div>
+            <div class="user-role"></div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Principal</div>
+          <div
+            class="nav-item active"
+            data-panel="meupainel"
+            onclick="showPanelProf('meupainel')"
+          >
+            <span class="nav-icon">📊</span> Meu Painel
+          </div>
+
+          <div class="nav-section-label">Turmas</div>
+          <div
+            class="nav-item"
+            data-panel="minhasturmas"
+            onclick="showPanelProf('minhasturmas')"
+          >
+            <span class="nav-icon">🏫</span> Minhas Turmas
+          </div>
+
+          <div class="nav-section-label">Acadêmico</div>
+          <div
+            class="nav-item"
+            data-panel="lancarnotas"
+            onclick="showPanelProf('lancarnotas')"
+          >
+            <span class="nav-icon">📝</span> Lançar Notas
+          </div>
+          <div
+            class="nav-item"
+            data-panel="presenca"
+            onclick="showPanelProf('presenca')"
+          >
+            <span class="nav-icon">✅</span> Presença
+          </div>
+          <div
+            class="nav-item"
+            data-panel="atividades"
+            onclick="showPanelProf('atividades')"
+          >
+            <span class="nav-icon">🔔</span> Notificações
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button
+            class="btn btn-outline"
+            id="btnLogout"
+            style="
+              width: 100%;
+              justify-content: center;
+              color: rgba(255, 255, 255, 0.7);
+              border-color: rgba(255, 255, 255, 0.2);
+            "
+          >
+            🚪 Sair do sistema
+          </button>
+        </div>
+      </aside>
+
+      <!-- ══════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════ -->
+      <div class="main-content">
+        <header class="topbar">
+          <div class="topbar-title" id="topbarTitle">Meu Painel</div>
+          <div class="topbar-actions">
+            <span class="topbar-date" id="currentDate"></span>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.85rem;
+                color: var(--text-medium);
+              "
+            >
+              <div
+                class="user-avatar"
+                style="width: 34px; height: 34px; font-size: 0.8rem"
+              ></div>
+              <span class="user-name"></span>
+            </div>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <!-- ══ PANEL: MEU PAINEL ══ -->
+          <div class="panel active" id="panel-meupainel">
+            <div
+              class="stats-row"
+              style="grid-template-columns: repeat(3, 1fr)"
+            >
+              <div class="stat-card">
+                <div class="stat-icon-box si-orange">🏫</div>
+                <div class="stat-info">
+                  <div class="label">Minhas Turmas</div>
+                  <div class="value" id="pstat-turmas">—</div>
+                  <div class="sub">atribuídas</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-box si-purple">📚</div>
+                <div class="stat-info">
+                  <div class="label">Disciplinas</div>
+                  <div class="value" id="pstat-disciplinas">—</div>
+                  <div class="sub">que leciono</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-box si-green">👨‍🎓</div>
+                <div class="stat-info">
+                  <div class="label">Alunos</div>
+                  <div class="value" id="pstat-alunos">—</div>
+                  <div class="sub">sob minha responsabilidade</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Minhas Turmas</span>
+                <button
+                  class="btn btn-sm btn-outline"
+                  onclick="showPanelProf('minhasturmas')"
+                >
+                  Ver detalhes
+                </button>
+              </div>
+              <div class="card-body">
+                <div
+                  id="lista-turmas-prof"
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(
+                      auto-fill,
+                      minmax(240px, 1fr)
+                    );
+                    gap: 16px;
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ PANEL: MINHAS TURMAS ══ -->
+          <div class="panel" id="panel-minhasturmas">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Alunos da Turma</span>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <select
+                    id="sel-turma-prof"
+                    style="
+                      padding: 8px 12px;
+                      border: 1.5px solid var(--border);
+                      border-radius: 6px;
+                      font-size: 0.88rem;
+                      outline: none;
+                    "
+                  ></select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Aluno</th>
+                      <th>Notas Lançadas</th>
+                      <th>Média Geral</th>
+                      <th>Situação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbl-alunos-turma"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ PANEL: LANÇAR NOTAS ══ -->
+          <div class="panel" id="panel-lancarnotas">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Lançar / Editar Notas</span>
+              </div>
+              <div class="card-body">
+                <div
+                  class="flex gap-12 mb-16"
+                  style="flex-wrap: wrap; align-items: center"
+                >
+                  <div class="field-group">
+                    <label>Turma</label>
+                    <select
+                      id="notas-sel-turma"
+                      style="
+                        padding: 9px 12px;
+                        border: 1.5px solid var(--border);
+                        border-radius: 6px;
+                        font-size: 0.88rem;
+                        outline: none;
+                        min-width: 180px;
+                      "
+                    ></select>
+                  </div>
+                  <div class="field-group">
+                    <label>Disciplina</label>
+                    <select
+                      id="notas-sel-disciplina"
+                      style="
+                        padding: 9px 12px;
+                        border: 1.5px solid var(--border);
+                        border-radius: 6px;
+                        font-size: 0.88rem;
+                        outline: none;
+                        min-width: 180px;
+                      "
+                    ></select>
+                  </div>
+                  <div class="field-group">
+                    <label>&nbsp;</label>
+                    <button
+                      class="btn btn-primary"
+                      onclick="carregarFormNotas()"
+                    >
+                      Carregar alunos
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Aluno</th>
+                        <th>1º Bimestre</th>
+                        <th>2º Bimestre</th>
+                        <th>3º Bimestre</th>
+                        <th>4º Bimestre</th>
+                        <th>Média</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-lancar-notas">
+                      <tr>
+                        <td
+                          colspan="6"
+                          class="text-center"
+                          style="padding: 32px; color: var(--text-light)"
+                        >
+                          Selecione a turma e disciplina acima.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div style="margin-top: 16px; text-align: right">
+                  <button class="btn btn-success" onclick="salvarNotasProf()">
+                    💾 Salvar todas as notas
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ PANEL: PRESENÇA ══ -->
+          <div class="panel" id="panel-presenca">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Registro de Presença</span>
+              </div>
+              <div class="card-body">
+                <div class="flex gap-12 mb-16" style="align-items: flex-end">
+                  <div class="field-group">
+                    <label>Turma</label>
+                    <select
+                      id="presenca-turma"
+                      style="
+                        padding: 9px 12px;
+                        border: 1.5px solid var(--border);
+                        border-radius: 6px;
+                        font-size: 0.88rem;
+                        outline: none;
+                        min-width: 200px;
+                      "
+                    ></select>
+                  </div>
+                  <button class="btn btn-primary" onclick="carregarPresenca()">
+                    Carregar alunos
+                  </button>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Aluno</th>
+                        <th>Data</th>
+                        <th>Presença</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-presenca">
+                      <tr>
+                        <td
+                          colspan="3"
+                          class="text-center"
+                          style="padding: 32px; color: var(--text-light)"
+                        >
+                          Selecione a turma acima.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div style="margin-top: 16px; text-align: right">
+                  <button class="btn btn-success" onclick="salvarPresenca()">
+                    💾 Salvar presença
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- aCTIVIDADES -->
+          <div class="panel" id="panel-atividades">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">🔔 Notificações</span>
+              </div>
+
+              <div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Data</th>
+                        <th>Destinatários</th>
+                        <th>Mensagem</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-notificacoes-professores"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="src/js/script.js"></script>
+    <script>
+      document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("pt-BR", {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+    </script>
+  </body>
+</html>

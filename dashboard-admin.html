@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administrador — EduGest</title>
+    <link rel="stylesheet" href="src/css/style.css" />
+  </head>
+  <body data-page="admin">
+    <div class="app-layout">
+      <!-- ══════════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════════ -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <div class="logo-icon"></div>
+          <div class="logo-text">
+            Calilongue da cuca <span>Administrador</span>
+          </div>
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar"></div>
+          <div class="user-info">
+            <div class="user-name"></div>
+            <div class="user-role"></div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Principal</div>
+          <div class="nav-item active" data-panel="dashboard">
+            <span class="nav-icon">📊</span> Dashboard
+          </div>
+
+          <div class="nav-section-label">Gestão</div>
+          <div class="nav-item" data-panel="usuarios">
+            <span class="nav-icon">👥</span> Usuários
+          </div>
+          <div class="nav-item" data-panel="turmas">
+            <span class="nav-icon">🏫</span> Turmas
+          </div>
+          <div class="nav-item" data-panel="disciplinas">
+            <span class="nav-icon">📚</span> Disciplinas
+          </div>
+
+          <div class="nav-section-label">Acadêmico</div>
+          <div class="nav-item" data-panel="notas">
+            <span class="nav-icon">📝</span> Notas por Turma
+          </div>
+          <div class="nav-item" data-panel="relatorios">
+            <span class="nav-icon">📈</span> Relatórios
+          </div>
+          <div class="nav-item" data-panel="atividades">
+            <span class="nav-icon">🧩</span> Atividades
+          </div>
+
+          <div class="nav-section-label">Financeiro</div>
+          <div class="nav-item" data-panel="propinas">
+            <span class="nav-icon">💰</span> Comparticipações
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button
+            class="btn btn-outline"
+            id="btnLogout"
+            style="
+              width: 100%;
+              justify-content: center;
+              color: rgba(255, 255, 255, 0.7);
+              border-color: rgba(255, 255, 255, 0.2);
+            "
+          >
+            🚪 Sair do sistema
+          </button>
+        </div>
+      </aside>
+
+      <!-- ══════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════ -->
+      <div class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+          <div class="topbar-title" id="topbarTitle">Dashboard</div>
+          <div class="topbar-actions">
+            <span class="topbar-date" id="currentDate"></span>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.85rem;
+                color: var(--text-medium);
+              "
+            >
+              <div
+                class="user-avatar"
+                id="userAvatarDisplay"
+                style="width: 34px; height: 34px; font-size: 0.8rem"
+              ></div>
+              <span id="userNameDisplay"></span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page content -->
+        <main class="page-content">
+          <!-- ══ PANEL: DASHBOARD ══ -->
+          <div class="panel" id="panel-dashboard">
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-icon-box si-green">👨‍🎓</div>
+                <div class="stat-info">
+                  <div class="label">Alunos</div>
+                  <div class="value" id="stat-alunos">—</div>
+                  <div class="sub">matriculados</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-box si-blue">👨‍🏫</div>
+                <div class="stat-info">
+                  <div class="label">Professores</div>
+                  <div class="value" id="stat-professores">—</div>
+                  <div class="sub">ativos</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-box si-orange">🏫</div>
+                <div class="stat-info">
+                  <div class="label">Turmas</div>
+                  <div class="value" id="stat-turmas">—</div>
+                  <div class="sub">em andamento</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon-box si-purple">📚</div>
+                <div class="stat-info">
+                  <div class="label">Disciplinas</div>
+                  <div class="value" id="stat-disciplinas">—</div>
+                  <div class="sub">cadastradas</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Usuários Recentes</span>
+                  <button
+                    class="btn btn-sm btn-primary"
+                    onclick="showPanel('usuarios')"
+                  >
+                    Ver todos
+                  </button>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Tipo</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-recentes"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Ações Rápidas</span>
+                </div>
+                <div
+                  class="card-body"
+                  style="display: flex; flex-direction: column; gap: 12px"
+                >
+                  <button
+                    class="btn btn-primary"
+                    onclick="
+                      abrirModalUsuario();
+                      showPanel('usuarios');
+                    "
+                  >
+                    ➕ Novo Usuário
+                  </button>
+                  <button
+                    class="btn btn-accent"
+                    onclick="
+                      abrirModalTurma();
+                      showPanel('turmas');
+                    "
+                  >
+                    ➕ Nova Turma
+                  </button>
+                  <button
+                    class="btn btn-outline"
+                    onclick="
+                      abrirModalDisc();
+                      showPanel('disciplinas');
+                    "
+                  >
+                    ➕ Nova Disciplina
+                  </button>
+                  <button
+                    class="btn btn-outline"
+                    onclick="showPanel('relatorios')"
+                  >
+                    📈 Ver Relatórios
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ PANEL: USUÁRIOS ══ -->
+          <div class="panel" id="panel-usuarios">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Gerenciar Usuários</span>
+                <button class="btn btn-primary" onclick="abrirModalUsuario()">
+                  ➕ Novo Usuário
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="search-bar">
+                  <div class="search-wrap">
+                    <span class="search-icon">🔍</span>
+                    <input
+                      type="text"
+                      id="searchUsuarios"
+                      placeholder="Buscar por nome, e-mail ou tipo..."
+                    />
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Tipo</th>
+                        <th>Turma / Disciplinas</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-usuarios"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ PANEL: TURMAS ══ -->
+          <div class="panel" id="panel-turmas">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Gerenciar Turmas</span>
+                <button class="btn btn-primary" onclick="abrirModalTurma()">
+                  ➕ Nova Turma
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Série</th>
+                      <th>Turno</th>
+                      <th>Sala</th>
+                      <th>Alunos</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbl-turmas"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ PANEL: DISCIPLINAS ══ -->
+          <div class="panel" id="panel-disciplinas">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Gerenciar Disciplinas</span>
+                <button class="btn btn-primary" onclick="abrirModalDisc()">
+                  ➕ Nova Disciplina
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Disciplina</th>
+                      <th>Código</th>
+                      <th>Carga Horária</th>
+                      <th>Professor</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbl-disciplinas"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ PANEL: NOTAS ══ -->
+          <div class="panel" id="panel-notas">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Notas por Turma</span>
+              </div>
+              <div class="card-body">
+                <div class="flex gap-12 mb-16" style="align-items: center">
+                  <select
+                    id="filtro-turma-notas"
+                    style="
+                      padding: 9px 12px;
+                      border: 1.5px solid var(--border);
+                      border-radius: 6px;
+                      font-size: 0.9rem;
+                      outline: none;
+                      min-width: 220px;
+                    "
+                  ></select>
+                  <button
+                    class="btn btn-primary"
+                    onclick="carregarNotasTurma()"
+                  >
+                    Carregar
+                  </button>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Aluno</th>
+                        <th>Notas por Disciplina</th>
+                        <th>Média Geral</th>
+                        <th>Situação</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-notas-admin"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ PANEL: RELATÓRIOS ══ -->
+          <div class="panel" id="panel-relatorios">
+            <div class="mb-24">
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Desempenho por Turma</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Turma</th>
+                        <th>Turno</th>
+                        <th>Alunos</th>
+                        <th>Média Geral</th>
+                        <th>Situação</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-relatorio-turmas"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Corpo Docente</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Professor</th>
+                      <th>E-mail</th>
+                      <th>Disciplinas</th>
+                      <th>Qtd</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbl-relatorio-profs"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- ACTIVIDADES -->
+          <div class="panel" id="panel-atividades">
+            <p style="margin: 4px 20px">
+              Espaço reservado para Notificar estudadmtes para qualquer
+              evetualidade relacionadas a atividades extras curriculartes,
+              eventos escolares ou comunicados importantes. Aqui, o
+              administrador pode criar e enviar mensagens para grupos
+              específicos de usuários (alunos, professores ou ambos), garantindo
+              que as informações cheguem de forma rápida e eficaz a toda a
+              comunidade escolar.
+            </p>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Criar Notificação</span>
+              </div>
+
+              <div class="card-body" style="overflow: hidden">
+                <form
+                  id="form-notificacao"
+                  style="display: flex; flex-direction: column"
+                >
+                  <div style="display: flex; flex-direction: row">
+                    <div class="form-group">
+                      <label for="notificacao-for">Notificações para:</label>
+                      <select
+                        id="notificacao-for"
+                        style="
+                          padding: 9px 12px;
+                          border: 1.5px solid var(--border);
+                          border-radius: 6px;
+                          font-size: 0.9rem;
+                          outline: none;
+                          min-width: 220px;
+                          margin-bottom: 16px;
+                        "
+                      >
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="alunos">Alunos</option>
+                        <option value="professores">Professores</option>
+                        <option value="todos">Todos</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group" style="margin-left: 24px; flex: 1">
+                      <label for="notificacao-titulo"
+                        >Título da Notificação:</label
+                      >
+                      <input
+                        type="text"
+                        id="notificacao-titulo"
+                        placeholder="Ex: Lembrete de Prova de Matemática"
+                        style="
+                          padding: 9px 12px;
+                          border: 1.5px solid var(--border);
+                          border-radius: 6px;
+                          font-size: 0.9rem;
+                          outline: none;
+                          width: 100%;
+                        "
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="notificacao-descricao">Mensagem:</label>
+                    <textarea
+                      id="notificacao-descricao"
+                      rows="8"
+                      placeholder="Digite a mensagem da notificação aqui..."
+                      style="
+                        padding: 12px;
+                        border: 1.5px solid var(--border);
+                        border-radius: 6px;
+                        font-size: 0.9rem;
+                        outline: none;
+                        resize: horizontal;
+                        max-width: 100%;
+                        width: 100%;
+                      "
+                    ></textarea>
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    style="align-self: flex-start"
+                  >
+                    Enviar Notificação
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Notificações Enviadas</span>
+              </div>
+
+              <div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Data</th>
+                        <th>Destinatários</th>
+                        <th>Mensagem</th>
+                        <th>Acões</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-notificacoes-admin"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Propinas -->
+          <div class="panel active" id="panel-propinas">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title"
+                  >Registrar pagamento de comparticipações</span
+                >
+              </div>
+
+              <div class="card-body">
+                <form
+                  id="form-propina"
+                  style="display: flex; flex-direction: column"
+                >
+                  <div style="display: flex; flex-direction: row">
+                    <div class="form-group">
+                      <label for="trimestralidade"
+                        >comparticipação referente a:</label
+                      >
+                      <select
+                        id="trimestralidade"
+                        style="
+                          padding: 9px 12px;
+                          border: 1.5px solid var(--border);
+                          border-radius: 6px;
+                          font-size: 0.9rem;
+                          outline: none;
+                          min-width: 220px;
+                          margin-bottom: 16px;
+                        "
+                      >
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="1º Trimestre">1º Trimestre</option>
+                        <option value="2º Trimestre">2º Trimestre</option>
+                        <option value="3º Trimestre">3º Trimestre</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group" style="margin-left: 24px">
+                      <label for="select-turma">Turma:</label>
+                      <select
+                        id="select-turma"
+                        style="
+                          padding: 9px 12px;
+                          border: 1.5px solid var(--border);
+                          border-radius: 6px;
+                          font-size: 0.9rem;
+                          outline: none;
+                          min-width: 220px;
+                          margin-bottom: 16px;
+                        "
+                      >
+                        <option value="" disabled selected>Selecione...</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group" style="margin-left: 24px; flex: 1">
+                      <label for="select-aluno">Estudante:</label>
+                      <select
+                        id="select-aluno"
+                        style="
+                          padding: 9px 12px;
+                          border: 1.5px solid var(--border);
+                          border-radius: 6px;
+                          font-size: 0.9rem;
+                          outline: none;
+                          width: 100%;
+                          margin-bottom: 16px;
+                        "
+                      >
+                        <option value="" disabled selected>
+                          Selecione estudante
+                        </option>
+                        <option value="turma1">1º Ano A</option>
+                        <option value="turma2">2º Ano B</option>
+                        <option value="turma3">3º Ano C</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="valor-propina">Valor da propina:</label>
+                    <input
+                      type="number"
+                      id="valor-propina"
+                      placeholder="Ex: 4500"
+                      value="4500"
+                      style="
+                        padding: 9px 12px;
+                        border: 1.5px solid var(--border);
+                        border-radius: 6px;
+                        font-size: 0.9rem;
+                        outline: none;
+                        width: 100%;
+                      "
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    style="align-self: flex-start"
+                  >
+                    Confirmar pagagamento
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 9px;">
+              <div class="card-header">
+                <span class="card-title">Estudantes que comparticiparam</span>
+              </div>
+
+              <div class="card-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nome</th>
+                        <th>Trimeste</th>
+                        <th>valor</th>
+                        <th>data</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbl-propinas"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+      <!-- /main-content -->
+    </div>
+    <!-- /app-layout -->
+
+    <!-- ══════════════════════════════════════════
+     MODAIS
+══════════════════════════════════════════ -->
+
+    <!-- Modal: Usuário -->
+    <div class="modal-overlay" id="modalUsuario">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modal-usuario-title">Novo Usuário</h3>
+          <button class="modal-close" onclick="closeModal('modalUsuario')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="campo-id" />
+          <div class="form-row cols-2">
+            <div class="field-group" style="grid-column: 1/-1">
+              <label>Nome completo *</label>
+              <input
+                type="text"
+                id="campo-nome"
+                placeholder="Ex: João da Silva"
+              />
+            </div>
+            <div class="field-group">
+              <label>Nº de BI *</label>
+              <input type="text" id="campo-bi" placeholder="02956HBO90" />
+            </div>
+            <div class="field-group">
+              <label>E-mail *</label>
+              <input
+                type="email"
+                id="campo-email"
+                placeholder="02956HBO90@escola.com"
+              />
+            </div>
+            <div class="field-group">
+              <label>Senha *</label>
+              <input
+                type="text"
+                id="campo-senha"
+                placeholder="Mínimo 4 caracteres"
+              />
+            </div>
+            <div class="field-group">
+              <label>Tipo de usuário</label>
+              <select id="campo-tipo" onchange="tipoChange()">
+                <option value="aluno">Aluno</option>
+                <option value="professor">Professor</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="row-turma" class="form-row">
+            <div class="field-group">
+              <label>Turma</label>
+              <select id="campo-turma"></select>
+            </div>
+          </div>
+
+          <div id="row-disciplinas" class="form-row" style="display: none">
+            <div class="field-group">
+              <label>Disciplinas (Ctrl+clique para múltiplas)</label>
+              <select
+                id="campo-disciplinas"
+                multiple
+                style="height: 100px"
+              ></select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal('modalUsuario')">
+            Cancelar
+          </button>
+          <button class="btn btn-primary" onclick="salvarUsuario()">
+            💾 Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Turma -->
+    <div class="modal-overlay" id="modalTurma">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modalTurmaTitle">Nova Turma</h3>
+          <button class="modal-close" onclick="closeModal('modalTurma')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="turma-id" />
+          <div class="form-row cols-2">
+            <div class="field-group" style="grid-column: 1/-1">
+              <label>Nome da turma *</label>
+              <input type="text" id="turma-nome" placeholder="Ex: 1º Ano A" />
+            </div>
+            <div class="field-group">
+              <label>Série</label>
+              <select id="turma-serie">
+                <option>1º Ano</option>
+                <option>2º Ano</option>
+                <option>3º Ano</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Turno</label>
+              <select id="turma-turno">
+                <option>Manhã</option>
+                <option>Tarde</option>
+                <option>Noite</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Sala *</label>
+              <input type="text" id="turma-sala" placeholder="Ex: 101" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal('modalTurma')">
+            Cancelar
+          </button>
+          <button class="btn btn-primary" onclick="salvarTurma()">
+            💾 Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Disciplina -->
+    <div class="modal-overlay" id="modalDisc">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modalDiscTitle">Nova Disciplina</h3>
+          <button class="modal-close" onclick="closeModal('modalDisc')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="disc-id" />
+          <div class="form-row cols-2">
+            <div class="field-group" style="grid-column: 1/-1">
+              <label>Nome da disciplina *</label>
+              <input type="text" id="disc-nome" placeholder="Ex: Matemática" />
+            </div>
+            <div class="field-group">
+              <label>Código *</label>
+              <input
+                type="text"
+                id="disc-codigo"
+                placeholder="MAT"
+                maxlength="6"
+              />
+            </div>
+            <div class="field-group">
+              <label>Carga Horária (h)</label>
+              <input type="number" id="disc-carga" value="80" min="20" />
+            </div>
+            <div class="field-group" style="grid-column: 1/-1">
+              <label>Professor responsável</label>
+              <select id="disc-professor"></select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal('modalDisc')">
+            Cancelar
+          </button>
+          <button class="btn btn-primary" onclick="salvarDisc()">
+            💾 Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="src/js/script.js"></script>
+    <script>
+      // Data atual na topbar
+      document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("pt-BR", {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+    </script>
+  </body>
+</html>

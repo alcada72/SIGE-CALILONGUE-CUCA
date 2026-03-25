@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — Sistema de Gestão Escolar</title>
+    <link rel="stylesheet" href="src/css/style.css" />
+  </head>
+  <body data-page="login">
+    <div class="login-page">
+      <!-- ── Lado esquerdo: branding ── -->
+      <div class="login-branding">
+        <div class="logo-area">
+          <div class="logo-icon"></div>
+          <div class="logo-text">
+            SIGE
+            <span>Calilongue da cuca</span>
+          </div>
+        </div>
+
+        <h1 class="login-headline">
+          Educação de<br />
+          <em>qualidade</em>, gestão<br />
+          inteligente.
+        </h1>
+        <p class="login-sub">
+          Plataforma completa para administradores, professores e estudantes.
+          Tudo em um só lugar.
+        </p>
+
+        <div class="login-stats">
+          <div class="stat-item">
+            <div class="stat-num" id="count-alunos">—</div>
+            <div class="stat-label">Alunos</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="count-profs">—</div>
+            <div class="stat-label">Professores</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="count-turmas">—</div>
+            <div class="stat-label">Turmas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Lado direito: formulário ── -->
+      <div class="login-form-side">
+        <div class="form-header">
+          <h2>Bem-vindo de volta</h2>
+          <p>Acesse com suas credenciais institucionais</p>
+        </div>
+
+        <div class="error-message" id="loginError"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">E-mail institucional</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉️</span>
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="seu@email.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginSenha">Senha</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                id="loginSenha"
+                placeholder="••••••••"
+                required
+                autocomplete="current-password"
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-login">Entrar no Sistema →</button>
+        </form>
+
+        <!-- Contas demo para facilitar o teste -->
+        <div class="demo-accounts">
+          <h4>⚡ Acesso rápido (demo)</h4>
+          <div
+            class="demo-item"
+            data-email="admin@escola.com"
+            data-senha="1234"
+          >
+            <span class="badge badge-admin">Admin</span>
+            <span>Carlos Mendes</span>
+            <span class="demo-creds">admin@escola.com / 1234</span>
+          </div>
+          <div class="demo-item" data-email="ana@escola.com" data-senha="1234">
+            <span class="badge badge-prof">Professor</span>
+            <span>Profª Ana Paula</span>
+            <span class="demo-creds">ana@escola.com / 1234</span>
+          </div>
+          <div
+            class="demo-item"
+            data-email="julia@escola.com"
+            data-senha="1234"
+          >
+            <span class="badge badge-aluno">Aluno</span>
+            <span>Julia Ferreira</span>
+            <span class="demo-creds">julia@escola.com / 1234</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="src/js/script.js"></script>
+    <script>
+      // Exibe contadores do sistema
+      const users = DB.get("users");
+      document.getElementById("count-alunos").textContent = users.filter(
+        (u) => u.tipo === "aluno",
+      ).length;
+      document.getElementById("count-profs").textContent = users.filter(
+        (u) => u.tipo === "professor",
+      ).length;
+      document.getElementById("count-turmas").textContent =
+        DB.get("turmas").length;
+    </script>
+  </body>
+</html>
