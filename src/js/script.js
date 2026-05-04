@@ -1135,6 +1135,49 @@ function renderRelatorios() {
   }
 }
 
+function imprimirTabela(tabelaId, titulo = "Relatório") {
+  // Atualiza os dados antes de imprimir
+  renderRelatorios();
+
+  const tabela = document.getElementById(tabelaId);
+
+  if (!tabela) {
+    alert("Tabela não encontrada.");
+    return;
+  }
+
+  const win = window.open("", "", "width=1600,height=900");
+
+  win.document.write(`
+    <html>
+      <head>
+        <title>${titulo}</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 20px; }
+          h2 { margin-bottom: 20px;  }
+          table { width: 100%; border-collapse: collapse; }
+          th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+          th { background: #f4f4f4; }
+          .grade-badge { padding: 4px 8px; border-radius: 4px; }
+        </style>
+      </head>
+      <body>
+      <h2>República de Angola — Ministério da Educação</h2>
+      <h3 style="color:var(--gold-light);margin-top:4px">Escola Calilongue da Cuca</h3>
+        <h2>${titulo}</h2>
+        ${tabela.outerHTML}
+      </body>
+    </html>
+  `);
+
+  win.document.close();
+  win.focus();
+
+  setTimeout(() => {
+    win.print();
+    win.close();
+  }, 400);
+}
 // ============================================================
 // ██████  DASHBOARD PROFESSOR
 // ============================================================
@@ -1806,7 +1849,7 @@ if (formpgmrnt) {
     );
 
     if (existing) return alert("Essa propina já foi paga");
-    
+
     pagamentos.push({
       id: "pg" + genId(),
       turmaId: selectTurmas,

@@ -357,9 +357,27 @@
               <div class="card">
                 <div class="card-header">
                   <span class="card-title">Desempenho por Turma</span>
+
+                  <button
+                    class="btn"
+                    style="
+                      justify-content: center;
+                      color: rgba(255, 255, 255, 0.9);
+                      border-color: rgba(255, 255, 255, 0.2);
+                      background-color: rgb(23, 113, 231);
+                    "
+                    onclick="
+                      imprimirTabela(
+                        'tbl-relatorio-turmas',
+                        'Relatório de Turmas',
+                      )
+                    "
+                  >
+                    imprimir
+                  </button>
                 </div>
-                <div class="table-wrap">
-                  <table>
+                <div class="table-wrap" id="sec-relatorios">
+                  <table id="tbl-relatorio-turmas">
                     <thead>
                       <tr>
                         <th>Turma</th>
@@ -378,9 +396,26 @@
             <div class="card">
               <div class="card-header">
                 <span class="card-title">Corpo Docente</span>
+                <button
+                  class="btn"
+                  style="
+                    justify-content: center;
+                    color: rgba(255, 255, 255, 0.9);
+                    border-color: rgba(255, 255, 255, 0.2);
+                    background-color: rgb(23, 113, 231);
+                  "
+                  onclick="
+                    imprimirTabela(
+                      'tbl-relatorio-profs',
+                      'Relatório de Professores',
+                    )
+                  "
+                >
+                  imprimir
+                </button>
               </div>
               <div class="table-wrap">
-                <table>
+                <table id="tbl-relatorio-profs">
                   <thead>
                     <tr>
                       <th>Professor</th>
@@ -394,6 +429,7 @@
               </div>
             </div>
           </div>
+
           <!-- ACTIVIDADES -->
           <div class="panel" id="panel-atividades">
             <p style="margin: 4px 20px">
@@ -618,7 +654,7 @@
               </div>
             </div>
 
-            <div class="card" style="margin-top: 9px;">
+            <div class="card" style="margin-top: 9px">
               <div class="card-header">
                 <span class="card-title">Estudantes que comparticiparam</span>
               </div>
